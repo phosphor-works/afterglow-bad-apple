@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "api_version": 1,
     "permissions": {
-        "process": "Runs the player in an overlay of the pane and reads the stats of the last run"
+        "process": "Runs the player in an overlay of the pane, checks that the video exists and reads the stats of the last run"
     },
     "entry": "main",
     "modules": {
