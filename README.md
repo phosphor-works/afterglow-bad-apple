@@ -12,7 +12,7 @@ pane, in step with its audio. A shader pack adds a phosphor decay to the picture
 
 | Program | Use |
 | --- | --- |
-| Afterglow with `afterglow.push_shader` | Runs the package and its shader packs |
+| Afterglow with the package library (`afterglow pkg`) and `afterglow.push_shader` | Runs the package and its shader packs |
 | `python3` with `numpy` | Runs the player |
 | `mpv` | Plays the audio, which is the clock of the player |
 | `ffmpeg` | Converts the video to frames on the first run |
@@ -21,19 +21,57 @@ The package does not include the video. Get a copy of the Bad Apple!! video your
 
 ## Install
 
-1. Clone this repository.
-2. Link the checkout into the scripts directory of Afterglow:
+Install the package in the package library of Afterglow, then turn it on.
+
+1. Clone the repository into the package library. The directory name must be `bad-apple`, the ID of the package:
 
    ```sh
-   ln -s "$PWD/afterglow-bad-apple" ~/.config/phosphor-works/afterglow/scripts/bad-apple
+   git clone https://github.com/phosphor-works/afterglow-bad-apple \
+       ~/.local/share/phosphor-works/afterglow/packages/bad-apple
    ```
 
-3. Put the video at `~/.local/share/afterglow-bad-apple/bad-apple.mp4`, or set the `video` option to its path.
-4. Turn the package on and approve its permission when Afterglow asks.
+2. Put the video at `~/.local/share/afterglow-bad-apple/bad-apple.mp4`, or set the `video` option to its path (see
+   "Configuration").
+3. Turn the package on:
+
+   ```sh
+   afterglow pkg enable bad-apple
+   ```
+
+   You can also choose **Bad Apple** in **Packages…** of the command palette.
+4. Read the permission that the package asks for, and approve it. The package needs `process` to run the player.
+
+Result: Afterglow writes `Scripts.packages.bad-apple` in `config.json`, and a running Afterglow loads the package at
+once. `afterglow pkg list` shows it as `on`. `afterglow ctl scripts` shows the errors of a load.
 
 On the first run the player converts the video to frames in `~/.cache/afterglow-bad-apple`. This takes about a
 minute. Later runs use the frames file again. A new video, or a change to the video file or to `frame_size`, makes a
 new frames file.
+
+### Update
+
+1. Pull the new version: `git -C ~/.local/share/phosphor-works/afterglow/packages/bad-apple pull`.
+2. If the update asks for a new permission, run `afterglow pkg enable bad-apple` again and approve it.
+
+Result: Afterglow loads the new version at once. Until you approve a new permission, the package shows as
+`needs-approval` and does not load.
+
+### Remove
+
+1. Turn the package off: `afterglow pkg disable bad-apple`.
+2. Delete `~/.local/share/phosphor-works/afterglow/packages/bad-apple`.
+3. Delete `~/.cache/afterglow-bad-apple` to remove the frames file.
+
+### Work on the package
+
+A package in a scripts directory is your own: it loads with no approval, and a change loads at once. To change the
+package, link your checkout into the scripts directory:
+
+```sh
+ln -s "$PWD/afterglow-bad-apple" ~/.config/phosphor-works/afterglow/scripts/bad-apple
+```
+
+The copy in the scripts directory overrides the copy in the package library.
 
 ## Use
 
@@ -65,7 +103,8 @@ behind the audio.
 
 ## Configuration
 
-Set the options in `Scripts.config.bad-apple` of the Afterglow `config.json`. A change applies to the next run. The
+Set the options in `Scripts.config.bad-apple` of the Afterglow `config.json`. `afterglow pkg info bad-apple` lists them.
+A change applies to the next run. The
 arguments of the command replace the options.
 
 | Option | Default | Effect |
