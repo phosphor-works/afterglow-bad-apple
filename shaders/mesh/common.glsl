@@ -11,8 +11,10 @@
 // Buffer 1 (boxes.vert, boxes.frag) draws the field. effect.frag shows it.
 
 const float TAU = 6.28318530718;
-const int GridX = 240;
-const int GridY = 180;
+// The most boxes: the geometry pass of metadata.json has MaxCols * 30
+// vertices and MaxRows + 1 instances. Change them together.
+const int MaxCols = 320;
+const int MaxRows = 240;
 const vec3 kHot = vec3(0.86, 0.98, 1.0);
 const vec3 kCyan = vec3(34.0, 211.0, 238.0) / 255.0;
 const vec3 kViolet = vec3(168.0, 85.0, 247.0) / 255.0;
@@ -39,6 +41,14 @@ vec4 pictureRect()
     float aspect = gridSize.x * iResolution.x / max(gridSize.y * iResolution.y, 1.0);
     vec2 size = aspect > 4.0 / 3.0 ? vec2((4.0 / 3.0) / aspect, 1.0) : vec2(1.0, aspect * 0.75);
     return vec4(grid.xy + (1.0 - size) * 0.5 * gridSize, size * gridSize);
+}
+
+// The boxes in use: grid columns (the parameter grid), and the rows that
+// keep the boxes square on the 4:3 picture.
+ivec2 gridSize()
+{
+    int cols = clamp(int(round(p_grid)), 16, MaxCols);
+    return ivec2(cols, clamp(int(round(float(cols) * 0.75)), 12, MaxRows));
 }
 
 // The pack acts on the pane: active is 1, and the player draws (signal 3 is 1).
