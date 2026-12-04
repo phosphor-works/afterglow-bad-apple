@@ -102,8 +102,9 @@ function script.run_command(command, ev)
         return fail(ev, "mode must be 2d, mesh or flip, not " .. mode)
     end
     local video = expand(tostring(config.video or ""))
-    local probe = afterglow.await(afterglow.read_bytes("bad-apple-video", video, { length = 1 }))
-    if not probe then
+    -- exec, not read_bytes: the package has the process permission only.
+    local probe = afterglow.await(afterglow.exec("bad-apple-video", { "test", "-f", video }, { timeout_ms = 5000 }))
+    if not probe or probe.exit_code ~= 0 then
         return fail(ev, "no video at " .. video .. ". Set the video option in Scripts.config.bad-apple (README.md)")
     end
 
@@ -178,9 +179,9 @@ function script.run_command(command, ev)
     end
 
     local out = {}
-    local stats = afterglow.await(afterglow.read_file("bad-apple-stats", cache .. "/last-run.json"))
-    if stats and stats.text then
-        table.insert(out, afterglow.output(ev, stats.text .. "\n"))
+    local stats = afterglow.await(afterglow.exec("bad-apple-stats", { "cat", cache .. "/last-run.json" }, { timeout_ms = 5000 }))
+    if stats and stats.exit_code == 0 and stats.stdout then
+        table.insert(out, afterglow.output(ev, stats.stdout))
     end
     if not result then
         table.insert(out, afterglow.output_error(ev, "bad-apple: " .. (oerr and oerr.message or "overlay failed") .. "\n"))
