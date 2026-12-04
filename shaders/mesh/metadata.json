@@ -1,0 +1,140 @@
+{
+    "id": "bad-apple.mesh",
+    "name": "Bad Apple Mesh",
+    "category": "Effect",
+    "description": "Bad Apple as a field of 240x180 boxes on a dark floor. The phosphor heat of each patch of the braille picture sets the height of its box: a lit box rises, and it sinks and cools from cyan to violet to dark after the shape goes. The camera turns slowly around the field and jumps to a new angle at each scene cut. Bass pumps the heights and lights the floor. With flip at 1, the view changes between the field and the flat picture at each cut. With flip at 2, it shows the flat picture until signal 2 is 1. It acts only on panes where active is 1 and the player draws (signal 3).",
+    "author": "Phosphor Works Team",
+    "version": "1.0",
+    "fragmentShader": "effect.frag",
+    "multipass": true,
+    "bufferShaders": [
+        "heat.frag",
+        "boxes.frag"
+    ],
+    "geometryPasses": [
+        null,
+        {
+            "vertexShader": "boxes.vert",
+            "vertexCount": 7200,
+            "instances": 181,
+            "samples": 4
+        }
+    ],
+    "bufferFeedback": true,
+    "halfFloatBuffers": true,
+    "bufferScale": 1.0,
+    "bufferFilters": [
+        "linear",
+        "linear"
+    ],
+    "parameters": [
+        {
+            "id": "active",
+            "name": "Active",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0
+        },
+        {
+            "id": "decay",
+            "name": "Sink time",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 1.6,
+            "min": 0.1,
+            "max": 6.0
+        },
+        {
+            "id": "decay2d",
+            "name": "Trail time (flat view)",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.9,
+            "min": 0.1,
+            "max": 4.0
+        },
+        {
+            "id": "bloom",
+            "name": "Bloom (flat view)",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 2.0
+        },
+        {
+            "id": "bloomRadius",
+            "name": "Bloom radius (flat view)",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 7.0,
+            "min": 1.0,
+            "max": 24.0
+        },
+        {
+            "id": "kick",
+            "name": "Kick (flat view)",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.012,
+            "min": 0.0,
+            "max": 0.05
+        },
+        {
+            "id": "height",
+            "name": "Box height",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.24,
+            "min": 0.0,
+            "max": 1.5
+        },
+        {
+            "id": "pump",
+            "name": "Bass pump",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.22,
+            "min": 0.0,
+            "max": 1.0
+        },
+        {
+            "id": "floorGlow",
+            "name": "Floor glow on kicks",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 2.0
+        },
+        {
+            "id": "orbit",
+            "name": "Sway speed",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.0
+        },
+        {
+            "id": "flash",
+            "name": "Cut flash",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0
+        },
+        {
+            "id": "flip",
+            "name": "Flip (1 at each cut, 2 on signal 2)",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 2.0
+        }
+    ]
+}

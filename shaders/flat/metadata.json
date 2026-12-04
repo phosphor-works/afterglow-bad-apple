@@ -1,0 +1,67 @@
+{
+    "id": "bad-apple.flat",
+    "name": "Bad Apple",
+    "category": "Effect",
+    "description": "Phosphor decay for the Bad Apple player: silhouettes leave trails that cool from cyan to violet to dark. Bass drives a small bloom and kick, and a scene cut flashes. It acts only on panes where active is 1 and the player draws (signal 3).",
+    "author": "Phosphor Works Team",
+    "version": "1.0",
+    "fragmentShader": "effect.frag",
+    "settleSeconds": 2.0,
+    "parameters": [
+        {
+            "id": "active",
+            "name": "Active",
+            "group": "Bad Apple",
+            "type": "float",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0
+        },
+        {
+            "id": "decay",
+            "name": "Trail time",
+            "group": "Bad Apple",
+            "type": "float",
+            "default": 0.9,
+            "min": 0.1,
+            "max": 4.0
+        },
+        {
+            "id": "bloom",
+            "name": "Bloom",
+            "group": "Bad Apple",
+            "type": "float",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 2.0
+        },
+        {
+            "id": "bloomRadius",
+            "name": "Bloom radius",
+            "group": "Bad Apple",
+            "type": "float",
+            "default": 7.0,
+            "min": 1.0,
+            "max": 24.0,
+            "unit": "px"
+        },
+        {
+            "id": "kick",
+            "name": "Kick",
+            "group": "Bad Apple",
+            "type": "float",
+            "default": 0.012,
+            "min": 0.0,
+            "max": 0.05
+        },
+        {
+            "id": "flash",
+            "name": "Cut flash",
+            "group": "Bad Apple",
+            "type": "float",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0
+        }
+    ]
+}

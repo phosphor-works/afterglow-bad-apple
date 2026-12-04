@@ -1,0 +1,44 @@
+{
+    "id": "bad-apple",
+    "name": "Bad Apple",
+    "description": "Plays Bad Apple in braille in a pane, on the audio clock, with a phosphor decay or a 3D field of boxes",
+    "version": "1.0.0",
+    "api_version": 1,
+    "permissions": {
+        "process": "Runs the player in an overlay of the pane and reads the stats of the last run"
+    },
+    "entry": "main",
+    "modules": {
+        "main": "init.luau"
+    },
+    "assets": {
+        "player": "player/player.py",
+        "convert": "player/convert.py"
+    },
+    "config": {
+        "video": "~/.local/share/afterglow-bad-apple/bad-apple.mp4",
+        "where": "split",
+        "mode": "2d",
+        "split_size": 0.5,
+        "volume": 100,
+        "signals": "all",
+        "flip_at": -1,
+        "frame_size": "480x360",
+        "cache_dir": "",
+        "python": "python3",
+        "mpv": "mpv",
+        "ffmpeg": "ffmpeg",
+        "flat": {},
+        "mesh": {}
+    },
+    "shaders": {
+        "path": "shaders"
+    },
+    "commands": {
+        "play": {
+            "summary": "Play Bad Apple in braille with the phosphor decay or the 3D field",
+            "usage": "[split|here|tab] [2d|mesh|flip] [--signals all|cuts|none] [--volume N] [--start S] [--length S] [--flip-at S]",
+            "palette": "Bad Apple"
+        }
+    }
+}

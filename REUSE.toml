@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = ["package.json", "shaders/*/metadata.json"]
+SPDX-FileCopyrightText = "2026 Phosphor Works Team"
+SPDX-License-Identifier = "CC0-1.0"
