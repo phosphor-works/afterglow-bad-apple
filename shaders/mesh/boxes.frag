@@ -23,8 +23,9 @@ vec4 pTerminal(vec2 uv)
         // The floor: dark, a faint grid at the box pitch, a pool of light
         // under the field that the kicks brighten.
         vec2 p = worldPosition.xz;
-        vec2 g = abs(fract(p * (float(GridX) / 4.0) + 0.5) - 0.5) / max(fwidth(p * (float(GridX) / 4.0)), vec2(1e-4));
-        float grid = (1.0 - smoothstep(0.3, 1.3, min(g.x, g.y))) * (1.0 - smoothstep(0.3, 0.8, fwidth(p.x * (float(GridX) / 4.0))));
+        float pitch = float(gridSize().x) / 4.0;
+        vec2 g = abs(fract(p * pitch + 0.5) - 0.5) / max(fwidth(p * pitch), vec2(1e-4));
+        float grid = (1.0 - smoothstep(0.3, 1.3, min(g.x, g.y))) * (1.0 - smoothstep(0.3, 0.8, fwidth(p.x * pitch)));
         vec2 f = p / vec2(2.0, 1.5);
         float field = exp(-dot(f, f) * 0.9);
         light = vec3(0.010, 0.012, 0.026) + kCyan * grid * 0.022 * field;

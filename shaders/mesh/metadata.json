@@ -2,7 +2,7 @@
     "id": "bad-apple.mesh",
     "name": "Bad Apple Mesh",
     "category": "Effect",
-    "description": "Bad Apple as a field of 240x180 boxes on a dark floor. The phosphor heat of each patch of the braille picture sets the height of its box: a lit box rises, and it sinks and cools from cyan to violet to dark after the shape goes. The camera turns slowly around the field and jumps to a new angle at each scene cut. Bass pumps the heights and lights the floor. With flip at 1, the view changes between the field and the flat picture at each cut. With flip at 2, it shows the flat picture until signal 2 is 1. It acts only on panes where active is 1 and the player draws (signal 3).",
+    "description": "Bad Apple as a field of boxes, 240x180 by default (the parameter grid sets the columns, 16 to 320) on a dark floor. The phosphor heat of each patch of the braille picture sets the height of its box: a lit box rises, and it sinks and cools from cyan to violet to dark after the shape goes. The camera turns slowly around the field and jumps to a new angle at each scene cut. Bass pumps the heights and lights the floor. With flip at 1, the view changes between the field and the flat picture at each cut. With flip at 2, it shows the flat picture until signal 2 is 1. It acts only on panes where active is 1 and the player draws (signal 3).",
     "author": "Phosphor Works Team",
     "version": "1.0",
     "fragmentShader": "effect.frag",
@@ -15,8 +15,8 @@
         null,
         {
             "vertexShader": "boxes.vert",
-            "vertexCount": 7200,
-            "instances": 181,
+            "vertexCount": 9600,
+            "instances": 241,
             "samples": 4
         }
     ],
@@ -81,6 +81,15 @@
             "default": 0.012,
             "min": 0.0,
             "max": 0.05
+        },
+        {
+            "id": "grid",
+            "name": "Columns of boxes",
+            "group": "Bad Apple Mesh",
+            "type": "float",
+            "default": 240.0,
+            "min": 16.0,
+            "max": 320.0
         },
         {
             "id": "height",

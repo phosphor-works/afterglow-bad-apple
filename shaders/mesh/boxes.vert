@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Bad Apple Mesh, buffer 1: GridX x GridY boxes (common.glsl) and the floor, made here with no mesh file.
-// Instance 0..GridY-1 is a row of boxes, 30 vertices (5 faces, no bottom) for each
-// box. Instance GridY is the floor: its first 6 vertices.
+// Bad Apple Mesh, buffer 1: gridSize() boxes (common.glsl) and the floor, made here with no mesh file.
+// Instance 0..MaxRows-1 is a row of boxes, 30 vertices (5 faces, no bottom) for each
+// box. Instance MaxRows is the floor: its first 6 vertices. The boxes past
+// gridSize() draw nothing, and they stop before they read a texture.
 #include <terminal_multipass.glsl>
 #include <terminal_audio.glsl>
 #include "common.glsl"
@@ -82,7 +83,7 @@ vec4 pMesh()
     const ivec2 corners[6] = ivec2[6](ivec2(0, 0), ivec2(1, 0), ivec2(0, 1), ivec2(0, 1), ivec2(1, 0), ivec2(1, 1));
     ivec2 corner = corners[v % 6];
 
-    if (row >= GridY) {
+    if (row >= MaxRows) {
         if (v >= 6)
             return nothing();
         kind = 1;
@@ -95,11 +96,14 @@ vec4 pMesh()
 
     int col = v / 30;
     int face = (v % 30) / 6;
+    ivec2 grid = gridSize();
+    if (col >= grid.x || row >= grid.y)
+        return nothing();
 
     // The heat of this box's patch of the picture: four taps of the
     // bilinear buffer, a mean over its area.
     vec4 rect = pictureRect();
-    vec2 cell = rect.zw / vec2(GridX, GridY);
+    vec2 cell = rect.zw / vec2(grid);
     vec2 origin = rect.xy + cell * vec2(col, row);
     float h = 0.0;
     for (int i = 0; i < 4; ++i)
@@ -110,9 +114,9 @@ vec4 pMesh()
 
     float bass = clamp(getBass(), 0.0, 1.0);
     float height = p_height * h * (1.0 + p_pump * bass) + 0.002;
-    vec2 center = (vec2(col, row) + 0.5) / vec2(GridX, GridY) * vec2(FieldW, FieldH) - vec2(FieldW, FieldH) * 0.5;
+    vec2 center = (vec2(col, row) + 0.5) / vec2(grid) * vec2(FieldW, FieldH) - vec2(FieldW, FieldH) * 0.5;
     // Each box fills its cell, so no gap shows between two rows.
-    float halfSize = 0.5 * FieldW / float(GridX);
+    float halfSize = 0.5 * FieldW / float(grid.x);
 
     float s = float(corner.x) * 2.0 - 1.0;
     float t = float(corner.y);

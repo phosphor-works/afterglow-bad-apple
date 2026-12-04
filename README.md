@@ -120,7 +120,10 @@ arguments of the command replace the options.
 | `cache_dir` | `""` | The directory of the frames file and of `last-run.json`. Empty means `~/.cache/afterglow-bad-apple` |
 | `python`, `mpv`, `ffmpeg` | `"python3"`, `"mpv"`, `"ffmpeg"` | The programs that the package runs |
 | `flat` | `{}` | Parameter values for `bad-apple.flat`, such as `{"decay": 1.2, "bloom": 0.8}` |
-| `mesh` | `{}` | Parameter values for `bad-apple.mesh`, such as `{"height": 0.4, "orbit": 0.1}` |
+| `mesh` | `{}` | Parameter values for `bad-apple.mesh`, such as `{"grid": 120, "height": 0.4}` |
+
+The `grid` parameter of `bad-apple.mesh` sets the number of box columns, from 16 to 320. The default is 240. The rows
+follow at 4:3, so the default field is 240x180 boxes. Fewer columns give larger boxes.
 
 The package always sets the parameters `active` and `flip`. The `flat` and `mesh` options cannot change them. Each
 pack's `metadata.json` lists its other parameters with their ranges.
@@ -135,7 +138,7 @@ An example:
             "where": "tab",
             "mode": "mesh",
             "volume": 60,
-            "mesh": { "height": 0.35 }
+            "mesh": { "grid": 120, "height": 0.35 }
         }
     }
 }
