@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Bad Apple Mesh: the final pass. It shows the field (buffer 1) over a dark
+// Bad Apple Mesh: the final pass. It shows the field (target scene) over a dark
 // back, with a small glow and the cut flash. With flip at 1, every second
 // scene shows the flat picture instead, with the colors of the 2D pack.
 #include <terminal_multipass.glsl>

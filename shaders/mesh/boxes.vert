@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Bad Apple Mesh, buffer 1: gridSize() boxes (common.glsl) and the floor, made here with no mesh file.
+// Bad Apple Mesh, the mesh pass scene: gridSize() boxes (common.glsl) and the floor, made here with no mesh file.
 // Instance 0..MaxRows-1 is a row of boxes, 30 vertices (5 faces, no bottom) for each
 // box. Instance MaxRows is the floor: its first 6 vertices. The boxes past
 // gridSize() draw nothing, and they stop before they read a texture.

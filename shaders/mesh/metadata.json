@@ -6,27 +6,46 @@
     "author": "Phosphor Works Team",
     "version": "1.0",
     "fragmentShader": "effect.frag",
-    "multipass": true,
-    "bufferShaders": [
-        "heat.frag",
-        "boxes.frag"
-    ],
-    "geometryPasses": [
-        null,
-        {
-            "vertexShader": "boxes.vert",
-            "vertexCount": 9600,
-            "instances": 241,
-            "samples": 4
-        }
-    ],
-    "bufferFeedback": true,
-    "halfFloatBuffers": true,
-    "bufferScale": 1.0,
-    "bufferFilters": [
-        "linear",
-        "linear"
-    ],
+    "graph": {
+        "targets": {
+            "heat": {"feedback": true},
+            "scene": {"feedback": true, "samples": 4}
+        },
+        "passes": [
+            {
+                "name": "heat",
+                "kind": "fragment",
+                "fragmentShader": "heat.frag",
+                "inputs": {
+                    "heat": {"kind": "target", "name": "heat", "previous": true},
+                    "scene": {"kind": "target", "name": "scene", "previous": true}
+                },
+                "output": "heat"
+            },
+            {
+                "name": "scene",
+                "kind": "mesh",
+                "vertexShader": "boxes.vert",
+                "fragmentShader": "boxes.frag",
+                "vertexCount": 9600,
+                "instances": 241,
+                "inputs": {
+                    "heat": {"kind": "target", "name": "heat"},
+                    "scene": {"kind": "target", "name": "scene", "previous": true}
+                },
+                "output": "scene"
+            },
+            {
+                "name": "final",
+                "kind": "fragment",
+                "inputs": {
+                    "heat": {"kind": "target", "name": "heat"},
+                    "scene": {"kind": "target", "name": "scene"}
+                },
+                "output": "out"
+            }
+        ]
+    },
     "parameters": [
         {
             "id": "active",
