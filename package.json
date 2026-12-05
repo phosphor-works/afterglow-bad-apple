@@ -1,15 +1,17 @@
 {
     "id": "bad-apple",
     "name": "Bad Apple",
-    "description": "Plays Bad Apple in braille in a pane, on the audio clock, with a phosphor decay or a 3D field of boxes",
+    "description": "Plays Bad Apple in braille in a pane, on the audio clock, with a phosphor decay and sparks or a 3D field of boxes that bounce",
     "version": "1.1.1",
     "api_version": 1,
     "permissions": {
-        "process": "Runs the player in an overlay of the pane, checks that the video exists and reads the stats of the last run"
+        "process": "Runs the player in an overlay of the pane, checks that the video exists and reads the stats of the last run",
+        "files.read": "Reads the frames file of the player, to put the frames of the video on the GPU"
     },
     "entry": "main",
     "modules": {
-        "main": "init.luau"
+        "main": "init.luau",
+        "graph": "graph.luau"
     },
     "assets": {
         "player": "player/player.py",
