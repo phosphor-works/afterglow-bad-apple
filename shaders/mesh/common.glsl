@@ -3,15 +3,15 @@
 //
 // Bad Apple Mesh: what the passes share.
 //
-// Buffer 0 (heat.frag) holds the state, one texel per buffer pixel:
+// The target heat (heat.frag, iChannel0) holds the state, one texel per pixel:
 //   r = the heat of the boxes: the lit dots, spread over the dot pitch, with decay
 //   g = the count of scene cuts (the same in each texel)
 //   b = the heat of each dot, as the 2D pack has it, for the flat view
 //   a = signalAge(1) of the frame, to see the next cut
-// Buffer 1 (boxes.vert, boxes.frag) draws the field. effect.frag shows it.
+// The target scene (boxes.vert, boxes.frag, iChannel1) holds the field. effect.frag shows it.
 
 const float TAU = 6.28318530718;
-// The most boxes: the geometry pass of metadata.json has MaxCols * 30
+// The most boxes: the mesh pass of metadata.json has MaxCols * 30
 // vertices and MaxRows + 1 instances. Change them together.
 const int MaxCols = 320;
 const int MaxRows = 240;

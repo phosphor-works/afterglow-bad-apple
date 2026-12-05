@@ -13,6 +13,7 @@ pane, in step with its audio. A shader pack adds a phosphor decay to the picture
 | Program | Use |
 | --- | --- |
 | Afterglow with the package library (`afterglow pkg`) and `afterglow.push_shader` | Runs the package and its shader packs |
+| Afterglow with the `graph` key of pack metadata (phosphor-works/Afterglow#264) | Runs the passes of the mesh pack |
 | `python3` with `numpy` | Runs the player |
 | `mpv` | Plays the audio, which is the clock of the player |
 | `ffmpeg` | Converts the video to frames on the first run |

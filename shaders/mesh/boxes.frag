@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Bad Apple Mesh, buffer 1: the shading of the boxes and the floor.
+// Bad Apple Mesh, the mesh pass scene: the shading of the boxes and the floor.
 #include <terminal_multipass.glsl>
 #include <terminal_audio.glsl>
 #include "common.glsl"

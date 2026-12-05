@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Bad Apple Mesh, buffer 0: the heat field and the cut counter (see common.glsl).
+// Bad Apple Mesh, the pass heat: the heat field and the cut counter (see common.glsl).
 #include <terminal_multipass.glsl>
 #include <terminal_audio.glsl>
 #include "common.glsl"
