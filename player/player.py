@@ -7,6 +7,7 @@
 # Usage: player.py --video FILE [--cache DIR] [--frame-size WxH] [--mpv PROGRAM] [--ffmpeg PROGRAM]
 #                  [--signals all|cuts|none] [--volume V] [--start S] [--length S] [--flip-at S]
 #        player.py --video FILE --bench COLSxROWS   (the encode cost of one frame at that size)
+#        player.py --video FILE --frames-path       (prints the frames file of the video as JSON)
 #
 # The frames file holds 1-bit bitmaps at one base size (convert.py). The player
 # makes it from the video on the first run, in the cache directory, with a name
@@ -30,6 +31,11 @@
 #               (every mode, none too). The packs act only while it is 1, so they
 #               never show what the pane held before the video.
 # At the end it prints the stats and writes them to last-run.json.
+#
+# The script of the package reads the frames file itself when it plays the
+# video on the GPU (a render graph). --frames-path gives it the name of the
+# file: {"path": ..., "exists": ...}. The player still makes the file on its
+# first run, so the script waits for it to exist.
 import argparse, fcntl, glob, json, os, signal, socket, struct, subprocess
 import sys, termios, threading, time, zlib
 import numpy as np
@@ -299,6 +305,7 @@ def main():
     ap.add_argument("--flip-at", type=float, default=None, metavar="S",
                     help="set signal 2 to 1 at the first scene cut at or after this second")
     ap.add_argument("--bench", metavar="COLSxROWS")
+    ap.add_argument("--frames-path", action="store_true", help="print the frames file of the video as JSON, then stop")
     a = ap.parse_args()
     a.video = os.path.expanduser(a.video)
     a.cache = os.path.expanduser(a.cache)
@@ -306,6 +313,10 @@ def main():
         sys.exit(f"bad-apple: no video at {a.video}. Set the video option (Scripts.config.bad-apple.video).")
     if a.bench:
         return bench(a)
+    if a.frames_path:
+        path = frames_path(a)
+        print(json.dumps({"path": path, "exists": os.path.isfile(path)}))
+        return
 
     # Blank the screen first: loading the frames and starting mpv take a moment.
     out = sys.stdout.buffer
