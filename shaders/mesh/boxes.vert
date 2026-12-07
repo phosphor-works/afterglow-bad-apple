@@ -12,7 +12,7 @@
 layout(location = 0) out vec3 worldPosition;
 layout(location = 1) out vec3 worldNormal;
 layout(location = 2) flat out float boxHeat;
-layout(location = 3) out vec2 faceUv;
+layout(location = 3) centroid out vec2 faceUv;
 layout(location = 4) flat out int kind;
 
 

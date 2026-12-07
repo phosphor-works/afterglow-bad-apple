@@ -525,7 +525,7 @@ local BOXES_VERTEX = [[
 layout(location = 0) out vec3 worldPosition;
 layout(location = 1) out vec3 worldNormal;
 layout(location = 2) flat out float boxHeat;
-layout(location = 3) out vec2 faceUv;
+layout(location = 3) centroid out vec2 faceUv;
 layout(location = 4) flat out int kind;
 
 vec4 nothing()
@@ -610,7 +610,7 @@ local BOXES_FRAGMENT = [[
 layout(location = 0) in vec3 worldPosition;
 layout(location = 1) in vec3 worldNormal;
 layout(location = 2) flat in float boxHeat;
-layout(location = 3) in vec2 faceUv;
+layout(location = 3) centroid in vec2 faceUv;
 layout(location = 4) flat in int kind;
 
 // The shading of the boxes and the floor.
@@ -638,12 +638,15 @@ vec4 pTerminal(vec2 uv)
         vec3 c = heatColor(h);
         if (worldNormal.y > 0.5) {
             // The top: white-cyan on a fresh box, a thin dark seam at its edge.
-            vec2 e = min(faceUv, 1.0 - faceUv);
+            vec2 fuv = clamp(faceUv, 0.0, 1.0);
+            vec2 e = min(fuv, 1.0 - fuv);
             float seam = smoothstep(0.0, 0.12, min(e.x, e.y));
             light = c * (0.25 + 0.95 * h) * (0.55 + 0.45 * seam) + kHot * smoothstep(0.9, 1.0, h) * 0.35;
         } else {
             // The sides: dark at the floor, brighter to the top, lit from one side.
-            float y = faceUv.y;
+            // Centroid interpolation plus clamping keeps MSAA sliver extrapolation
+            // from blowing up y * y into HDR/FP16 overflow rings.
+            float y = clamp(faceUv.y, 0.0, 1.0);
             float key = 0.55 + 0.45 * max(dot(worldNormal, normalize(vec3(-0.6, 0.0, 0.8))), 0.0);
             light = heatColor(h * mix(0.3, 0.97, y)) * h * mix(0.06, 0.8, y * y) * key;
         }
